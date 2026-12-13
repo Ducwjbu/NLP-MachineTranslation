@@ -34,7 +34,7 @@ Greedy vs. beam search (EN → VI): BLEU 28.21 → 28.95, COMET 73.63 → 74.79.
 - **Data cleaning:** length and length-ratio filtering, de-duplication, language checks (regex + `langdetect`); kept ~128,068 of 133,317 sentence pairs (~96%).
 - **Tokenisation:** SentencePiece BPE, ~16K vocabulary.
 - **Model:** 4-layer encoder–decoder, d_model 256, 4 heads, FFN 1024.
-- **Training:** Adam, dropout 0.3, weight decay, label smoothing 0.1, gradient clipping (L2 norm 1.0), padded batches with attention masks.
+- **Training:** Adam with a Noam-style warmup learning-rate schedule in the initial run (training was later resumed from a checkpoint with a constant learning rate of 1e-4), dropout 0.3, weight decay, label smoothing 0.1, gradient clipping (L2 norm 1.0), padded batches with attention masks.
 - **Decoding:** greedy and beam search; beam size 3 gave the best BLEU/COMET.
 
 ### Task 2 — Medical-domain fine-tuning
